@@ -1,11 +1,11 @@
-# Faster Than You / e-ChronoPlak's 1.96 — instructions pour Claude Code
+# Top Toc / e-ChronoPlak's 1.96 — instructions pour Claude Code
 
 Appli Android ludique de chronométrage de défis entre amis, en deux éditions construites par le même projet. Le chrono démarre au premier
 mouvement du joueur (caméra frontale, zone centre-bas de l'image) et s'arrête au pic sonore
 d'une frappe sur la table ou d'un objet qui tombe (micro). Une photo prise à l'arrêt sert de preuve.
 
 Référence complète : `docs/plan-projet.md` (exigences EX-01 à EX-15, phases P0 à P7, UX).
-Maquettes : canvas « Faster Than You & e-ChronoPlak's 1.96 — Maquettes » (lien dans `docs/README.md`).
+Maquettes : canvas « Faster Than You & e-ChronoPlak's 1.96 — Maquettes » (Faster Than You = ancien nom de Top Toc) (lien dans `docs/README.md`).
 
 ## Cadre technique
 
@@ -16,8 +16,8 @@ Maquettes : canvas « Faster Than You & e-ChronoPlak's 1.96 — Maquettes » (li
 
 | | `grandPublic` | `proms` |
 | --- | --- | --- |
-| Nom affiché | Faster Than You (nom de travail : déjà pris, à remplacer) | e-ChronoPlak's 1.96 (`\'` pour l'apostrophe dans strings.xml) |
-| applicationId | `fr.onclemarcel.fasterthanyou` (provisoire, suivra le nouveau nom) | `fr.proms196.echronoplaks196` |
+| Nom affiché | Top Toc (disponibilité à vérifier avant publication) | e-ChronoPlak's 1.96 (`\'` pour l'apostrophe dans strings.xml) |
+| applicationId | `fr.onclemarcel.toptoc` | `fr.proms196.echronoplaks196` |
 | Mascotte | réveil à bras | bock de bière |
 | Avatars | catalogue tous publics (dont « Ado ») | catalogue de la bande (dont « Étudiant ») |
 | Distribution | Play Store : `./gradlew bundleGrandPublicRelease` | hors Play : `./gradlew assemblePromsRelease` |

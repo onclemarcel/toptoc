@@ -12,6 +12,6 @@ class EditionConfigTest {
 
     @Test
     fun grandPublicUsesPlayStoreApplicationId() {
-        assertEquals("fr.onclemarcel.fasterthanyou", BuildConfig.APPLICATION_ID)
+        assertEquals("fr.onclemarcel.toptoc", BuildConfig.APPLICATION_ID)
     }
 }

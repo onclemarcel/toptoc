@@ -1,17 +1,17 @@
-# Faster Than You & e-ChronoPlak's 1.96 — Plan de projet & UX
+# Top Toc & e-ChronoPlak's 1.96 — Plan de projet & UX
 
 Dec 3, 2026 · @OncleMarcel
 
 ## Résumé
 
-Faster Than You et e-ChronoPlak's 1.96 sont deux éditions d'un même chronomètre de défis sur Android : le chrono part au premier mouvement du joueur (caméra frontale) et s'arrête quand la main ou l'objet frappe la table (micro). Une photo prise à l'arrêt sert de preuve entre amis. Le cahier des charges du 28/07/2022 est repris tel quel sur le fond ; ce document le rend vérifiable, découpé en 8 phases à critères de sortie mesurables.
+Top Toc et e-ChronoPlak's 1.96 sont deux éditions d'un même chronomètre de défis sur Android : le chrono part au premier mouvement du joueur (caméra frontale) et s'arrête quand la main ou l'objet frappe la table (micro). Une photo prise à l'arrêt sert de preuve entre amis. Le cahier des charges du 28/07/2022 est repris tel quel sur le fond ; ce document le rend vérifiable, découpé en 8 phases à critères de sortie mesurables.
 
 Ce qui change par rapport au CDC 2022 :
 
 - **Exigences chiffrées** : chaque « shall » devient une exigence EX-xx avec un test et un seuil.
 - **Faux départ** : tout mouvement pendant le compte à rebours est détecté et annoncé, ce qui rend le défi équitable.
 - **Accessibilité** : retours visuels, sonores et vibrants redondants, et départ/arrêt manuels de secours.
-- **Style graphique** : « similaire à 5 Second Rule » devient un style naïf et arrondi, avec une mascotte par édition (réveil à bras pour Faster Than You, bock pour e-ChronoPlak's) et des avatars de joueurs ; copier l'habillage d'une autre appli exposerait à un refus Google Play.
+- **Style graphique** : « similaire à 5 Second Rule » devient un style naïf et arrondi, avec une mascotte par édition (réveil à bras pour Top Toc, bock pour e-ChronoPlak's) et des avatars de joueurs ; copier l'habillage d'une autre appli exposerait à un refus Google Play.
 - **Confidentialité** : tout le traitement caméra/micro se fait sur le téléphone, sans connexion Internet en v1.
 
 Choix techniques : Kotlin + Jetpack Compose, CameraX pour la caméra frontale, AudioRecord pour le micro brut, cible Android 16 (API 36), minimum Android 8 (API 26). Développement sous Windows avec Android Studio et Claude Code.
@@ -20,10 +20,10 @@ Choix techniques : Kotlin + Jetpack Compose, CameraX pour la caméra frontale, A
 
 Un seul projet Android produit les deux éditions grâce aux variantes de build Gradle (product flavors) : le moteur, les détecteurs et les écrans sont communs, seules l'identité et les avatars changent.
 
-|  | Faster Than You | e-ChronoPlak's 1.96 |
+|  | Top Toc | e-ChronoPlak's 1.96 |
 | --- | --- | --- |
 | Variante Gradle | `grandPublic` | `proms` |
-| Identifiant d'appli | `fr.onclemarcel.fasterthanyou` (à confirmer, définitif après publication) | `fr.proms196.echronoplaks196` |
+| Identifiant d'appli | `fr.onclemarcel.toptoc` (définitif après publication) | `fr.proms196.echronoplaks196` |
 | Public | Tous publics | Groupe d'amis adultes |
 | Mascotte | Réveil à bras | Bock de bière |
 | Avatars | Catalogue tous publics, dont l'ado | Catalogue de la bande, dont l'étudiant |
@@ -118,7 +118,7 @@ Le projet avance en 8 phases ; aucune ne démarre tant que le critère de sortie
 
 **P7 — Bêta fermée et publication** (3 semaines minimum)
 
-- Livrables : AAB Faster Than You signé, APK e-ChronoPlak's signé et distribué à la bande, fiche Play Store, politique de confidentialité, test fermé de 14 jours avec au moins 12 testeurs.
+- Livrables : AAB Top Toc signé, APK e-ChronoPlak's signé et distribué à la bande, fiche Play Store, politique de confidentialité, test fermé de 14 jours avec au moins 12 testeurs.
 - Sortie : EX-14 ; accès production accordé ; appli en ligne.
 
 Total indicatif : 11 à 14 semaines selon que P2 et P3 sont menées en parallèle ou l'une après l'autre, dont 2 semaines incompressibles de test fermé.
@@ -153,7 +153,7 @@ Style naïf et arrondi, sur fond clair : aplats de couleur sans dégradé, forme
 
 #### Les mascottes : réveil et bock
 
-Chaque édition a sa mascotte, avec les mêmes 8 humeurs : un réveil à deux cloches pour Faster Than You, un bock à anse coiffé de sa mousse pour e-ChronoPlak's. Chacune a des bras, des jambes et un visage expressif, accompagne chaque écran. Son attitude dit au joueur ce qui se passe, sans texte. Son nom reste à choisir.
+Chaque édition a sa mascotte, avec les mêmes 8 humeurs : un réveil à deux cloches pour Top Toc, un bock à anse coiffé de sa mousse pour e-ChronoPlak's. Chacune a des bras, des jambes et un visage expressif, accompagne chaque écran. Son attitude dit au joueur ce qui se passe, sans texte. Son nom reste à choisir.
 
 Garde-fou, conservé même hors Play Store : le bock ne boit jamais, ne se vide jamais et n'est jamais montré ivre, et aucune marque de bière n'apparaît. Google Play interdit de présenter favorablement la consommation excessive ou en compétition.
 
@@ -250,13 +250,13 @@ Corpus à constituer dès P2/P3, sur au moins 3 téléphones :
 Le chemin critique est le test fermé : un compte développeur personnel créé après le 13/11/2023 doit faire tester l'appli par au moins 12 testeurs inscrits sans interruption pendant 14 jours avant de demander l'accès production. Recruter 15 à 20 testeurs dès P5 pour absorber les désistements.
 
 - [ ] Compte développeur Google Play personnel (25 $ une fois) et vérification d'identité — à lancer en P0, la vérification peut prendre plusieurs jours
-- [ ] Nom d'appli et nom de package définitifs : « Faster Than You » est déjà pris (jeu de course), un nouveau nom est à trouver, avec vérification des marques et du Play Store
+- [ ] Vérifier que « Top Toc » est libre (marques INPI/EUIPO, Play Store) avant la première publication : l'identifiant `fr.onclemarcel.toptoc` devient alors définitif
 - [ ] `targetSdk = 36` (Android 16), exigé pour toute nouvelle appli depuis le 31/08/2026
 - [ ] Bundle `.aab` signé, Play App Signing activé, clé d'envoi sauvegardée hors du PC
 - [ ] Politique de confidentialité publiée à une URL publique (même sans collecte : expliquer l'usage local de la caméra et du micro)
 - [ ] Formulaire « Sécurité des données » : aucune donnée collectée ni partagée
 - [ ] Questionnaire de classification du contenu (IARC)
-- [ ] Public cible de Faster Than You : 13 ans et plus recommandé ; viser les enfants impose les règles « Familles », plus strictes sur caméra et micro. La variante proms n'est jamais envoyée sur la Play Console
+- [ ] Public cible de Top Toc : 13 ans et plus recommandé ; viser les enfants impose les règles « Familles », plus strictes sur caméra et micro. La variante proms n'est jamais envoyée sur la Play Console
 - [ ] Fiche : icône 512×512, bannière 1024×500, 4 à 8 captures d'écran, description courte (80 caractères) et longue, en français
 - [ ] Test interne (jusqu'à 100 testeurs, sans examen) pour les itérations rapides
 - [ ] Test fermé : 12 testeurs minimum pendant 14 jours consécutifs, avec retours collectés
@@ -298,7 +298,7 @@ Le risque principal est la fiabilité de la détection d'impact dans un lieu bru
 
 Décisions de P0 (03/12/2026) :
 
-- [x] **Nom** : « Faster Than You » est déjà pris (jeu de course). Nouveau nom à choisir pour l'édition grand public ; « Faster Than You » reste un nom de travail d'ici là.
+- [x] **Nom** : « Faster Than You » étant déjà pris (jeu de course), l'édition grand public s'appelle **Top Toc** : « top » du départ, « toc » de la frappe qui arrête le chrono. Le nom se prononce dans toutes les langues. Disponibilité à vérifier avant publication.
 - [x] **Langue** : français seul en v1. Tous les textes restent dans `strings.xml` pour ajouter d'autres langues plus tard.
 - [x] **Précision** : 50 ms pour les premières versions (EX-05), 10 ms souhaité ensuite. À 30 i/s, une image dure 33 ms : viser 10 ms demandera une caméra plus rapide (120 i/s ou plus, selon les téléphones).
 - [x] **Monétisation** : aucune. Gratuite, sans publicité, sans permission INTERNET.

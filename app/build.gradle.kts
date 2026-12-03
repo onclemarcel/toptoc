@@ -24,7 +24,7 @@ android {
     productFlavors {
         create("grandPublic") {
             dimension = "edition"
-            applicationId = "fr.onclemarcel.fasterthanyou" // à confirmer avant publication
+            applicationId = "fr.onclemarcel.toptoc" // définitif dès la première publication
             buildConfigField("boolean", "ADULT_EDITION", "false")
         }
         create("proms") {
