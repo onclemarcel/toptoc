@@ -93,7 +93,10 @@ animations Rive, utiliser des images statiques, nommées à l'identique dans les
 
 ## Où on en est
 
-Phase P0 (cadrage) : projet créé avec l'assistant d'Android Studio (package
-`fr.proms196.echronoplaks196`). Prochaines étapes : ajouter les deux flavors, le module `game-core`,
-la CI qui compile et teste les deux éditions, puis la phase P1 (parcours complet jouable avec
-boutons manuels).
+Phase P0 (cadrage) : flavors `grandPublic`/`proms`, module `game-core` (JUnit 5, Kover 100 % branché
+sur `check`) et CI `.github/workflows/ci.yml` (`./gradlew build :app:lintPromsDebug`) en place.
+Toute tâche qui produirait un AAB `proms` échoue volontairement (voir `app/build.gradle.kts`).
+Les SVG des mascottes sont dans `art/mascot/` : Android ne les accepte pas dans `res/`, ils seront
+convertis en VectorDrawable (mêmes noms dans les deux flavors) en P1.
+Reste pour sortir de P0 : pousser sur GitHub et voir la CI verte, trancher les questions ouvertes
+de `docs/plan-projet.md`. Ensuite : P1 (parcours complet jouable avec boutons manuels).
