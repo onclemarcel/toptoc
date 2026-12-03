@@ -16,7 +16,7 @@ Maquettes : canvas « Faster Than You & e-ChronoPlak's 1.96 — Maquettes » (Fa
 
 | | `grandPublic` | `proms` |
 | --- | --- | --- |
-| Nom affiché | Top Toc (disponibilité à vérifier avant publication) | e-ChronoPlak's 1.96 (`\'` pour l'apostrophe dans strings.xml) |
+| Nom affiché | Top Toc (libre sur le Play Store au 04/12/2026 ; marques à vérifier) | e-ChronoPlak's 1.96 (`\'` pour l'apostrophe dans strings.xml) |
 | applicationId | `fr.onclemarcel.toptoc` | `fr.proms196.echronoplaks196` |
 | Mascotte | réveil à bras | bock de bière |
 | Avatars | catalogue tous publics (dont « Ado ») | catalogue de la bande (dont « Étudiant ») |

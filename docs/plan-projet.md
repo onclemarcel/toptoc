@@ -250,7 +250,8 @@ Corpus à constituer dès P2/P3, sur au moins 3 téléphones :
 Le chemin critique est le test fermé : un compte développeur personnel créé après le 13/11/2023 doit faire tester l'appli par au moins 12 testeurs inscrits sans interruption pendant 14 jours avant de demander l'accès production. Recruter 15 à 20 testeurs dès P5 pour absorber les désistements.
 
 - [ ] Compte développeur Google Play personnel (25 $ une fois) et vérification d'identité — à lancer en P0, la vérification peut prendre plusieurs jours
-- [ ] Vérifier que « Top Toc » est libre (marques INPI/EUIPO, Play Store) avant la première publication : l'identifiant `fr.onclemarcel.toptoc` devient alors définitif
+- [x] Play Store : aucune appli « Top Toc » (vérifié le 04/12/2026 ; « TopTop » et « TocToc » existent)
+- [ ] Vérifier que « Top Toc » n'est pas une marque déposée (INPI, EUIPO) avant la première publication : l'identifiant `fr.onclemarcel.toptoc` devient alors définitif
 - [ ] `targetSdk = 36` (Android 16), exigé pour toute nouvelle appli depuis le 31/08/2026
 - [ ] Bundle `.aab` signé, Play App Signing activé, clé d'envoi sauvegardée hors du PC
 - [ ] Politique de confidentialité publiée à une URL publique (même sans collecte : expliquer l'usage local de la caméra et du micro)
@@ -298,7 +299,7 @@ Le risque principal est la fiabilité de la détection d'impact dans un lieu bru
 
 Décisions de P0 (03/12/2026) :
 
-- [x] **Nom** : « Faster Than You » étant déjà pris (jeu de course), l'édition grand public s'appelle **Top Toc** : « top » du départ, « toc » de la frappe qui arrête le chrono. Le nom se prononce dans toutes les langues. Disponibilité à vérifier avant publication.
+- [x] **Nom** : « Faster Than You » étant déjà pris (jeu de course), l'édition grand public s'appelle **Top Toc** : « top » du départ, « toc » de la frappe qui arrête le chrono. Le nom se prononce dans toutes les langues. Libre sur le Play Store au 04/12/2026 ; marques à vérifier avant publication.
 - [x] **Langue** : français seul en v1. Tous les textes restent dans `strings.xml` pour ajouter d'autres langues plus tard.
 - [x] **Précision** : 50 ms pour les premières versions (EX-05), 10 ms souhaité ensuite. À 30 i/s, une image dure 33 ms : viser 10 ms demandera une caméra plus rapide (120 i/s ou plus, selon les téléphones).
 - [x] **Monétisation** : aucune. Gratuite, sans publicité, sans permission INTERNET.
