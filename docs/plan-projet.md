@@ -46,10 +46,10 @@ Chaque exigence porte un identifiant repris dans les tests et les critères de p
 | EX-02 | Un mouvement hors zone (tête, épaules, passant en arrière-plan) ne déclenche pas le chrono | Important 1 | 20 vidéos pièges : 0 déclenchement |
 | EX-03 | Le chrono s'arrête sur le pic sonore d'une frappe sur la table ou d'un objet qui tombe | Synopsis, F6 | Corpus de 100 frappes : ≥ 95 % détectées, écart ≤ 10 ms vs pic réel |
 | EX-04 | Le bruit ambiant (foule, musique, conversation) ne déclenche pas l'arrêt | Important 2 | 10 min de musique à 70 dB(A) + 10 min de brouhaha : ≤ 1 faux arrêt |
-| EX-05 | Précision globale du temps affiché | (ajout) | Comparaison à une vidéo 240 i/s : écart ≤ 50 ms sur 30 essais |
+| EX-05 | Précision globale du temps affiché | (ajout) | Comparaison à une vidéo 240 i/s : écart ≤ 50 ms sur 30 essais (v1) ; objectif 10 ms dans une version ultérieure |
 | EX-06 | Le compte à rebours signale l'état « prêt » puis « go » par l'image, le son et la vibration | F4 | Test manuel + test UI automatisé |
 | EX-07 | Un mouvement pendant le compte à rebours provoque un faux départ annoncé | (ajout) | 10 essais provoqués : 10 faux départs signalés |
-| EX-08 | Une photo est prise à l'arrêt du chrono et affichée en fond du résultat | F6, F7 | Photo présente dans 100 % des parties terminées, prise ≤ 300 ms après l'arrêt |
+| EX-08 | Une photo est prise à l'arrêt du chrono et affichée en fond du résultat ; elle n'est conservée que si le joueur le demande | F6, F7 | Photo présente dans 100 % des parties terminées, prise ≤ 300 ms après l'arrêt ; photo non gardée effacée en quittant le résultat |
 | EX-09 | L'écran résultat propose « Rejouer » et « Accueil » | F7 | Test UI |
 | EX-10 | Une aide au placement indique si la zone centre-bas est bien cadrée | F3 | 5 testeurs se placent seuls en ≤ 30 s |
 | EX-11 | Départ et arrêt manuels disponibles en secours (bouton, appui long) | (ajout, accessibilité) | Test UI + TalkBack |
@@ -69,7 +69,7 @@ Modules, chacun testable seul :
 - **impact-detector** : `AudioRecord` en PCM 16 bits, 48 kHz, source `UNPROCESSED` si disponible (sinon `VOICE_RECOGNITION`, sans contrôle automatique de gain). Fenêtres de 2,5 ms. Un impact = énergie courte > énergie de fond (moyenne glissante 500 ms) + 18 dB, montée en < 5 ms, contenu large bande (flux spectral au-dessus de 2 kHz). La musique et la foule montent lentement et sont filtrées par ce critère. L'horodatage est corrigé de la latence d'entrée grâce à `AudioRecord.getTimestamp()`.
 - **proof-camera** : à l'arrêt, capture `ImageCapture` en caméra frontale ; repli sur la dernière image d'analyse si la capture dépasse 300 ms.
 - **ui** (Jetpack Compose) : écrans, animations, retours sonores et haptiques, accessibilité.
-- **storage** : historique local (Room) des temps et photos, effaçable par l'utilisateur.
+- **storage** : historique local (Room) des temps, et des seules photos que le joueur a choisi de garder ; effaçable par l'utilisateur.
 
 Permissions : `CAMERA` et `RECORD_AUDIO` uniquement, demandées au premier lancement de partie avec une explication en clair. Écran maintenu allumé pendant la partie. Orientation portrait verrouillée.
 
@@ -108,12 +108,12 @@ Le projet avance en 8 phases ; aucune ne démarre tant que le critère de sortie
 
 **P5 — Photo de preuve et résultats** (1 semaine)
 
-- Livrables : capture à l'arrêt, écran résultat avec photo, historique local, partage de l'image résultat via la feuille de partage Android.
+- Livrables : capture à l'arrêt, écran résultat avec photo et bouton « Garder la photo », historique local, partage de l'image résultat via la feuille de partage Android.
 - Sortie : EX-08 vérifié ; aucune permission INTERNET dans le manifeste fusionné (EX-13).
 
 **P6 — UX finale et accessibilité** (2 semaines)
 
-- Livrables : identité graphique, mascotte animée, 12 avatars, icône, animations, sons, aide au placement, écrans de permission, textes en français et anglais.
+- Livrables : identité graphique, mascotte animée, 12 avatars, icône, animations, sons, aide au placement, écrans de permission, textes en français (traductions possibles plus tard via `strings.xml`).
 - Sortie : EX-10, EX-12, EX-15 ; test avec 5 personnes dont au moins une utilisatrice de TalkBack ou de grandes polices.
 
 **P7 — Bêta fermée et publication** (3 semaines minimum)
@@ -142,7 +142,7 @@ Le faux départ ramène à l'installation ; entre GO et le résultat, seuls la c
 | Compte à rebours | Chiffre géant 10 → 1, consigne « Ne bouge plus » | Bip à chaque seconde, voix optionnelle | Annuler (appui long) |
 | Prêt | Mot « GO » plein écran, consigne « Ton premier mouvement lance le chrono » | Son aigu + vibration longue | Départ manuel (secours) |
 | Chrono | Temps en très grand, centièmes, chiffres à chasse fixe | Silence total (voir règle ci-dessous) | Stop manuel (appui n'importe où) |
-| Résultat | Photo de preuve en fond assombri, temps en surimpression, badge « Record ! » le cas échéant | Fanfare courte + vibration | Rejouer, Partager, Accueil |
+| Résultat | Photo de preuve en fond assombri, temps en surimpression, badge « Record ! » le cas échéant | Fanfare courte + vibration | Rejouer, Garder la photo, Partager, Accueil |
 | Faux départ | Icône carton jaune, « Faux départ ! Tu as bougé trop tôt » | Son « buzzer » + double vibration | Recommencer |
 
 **Règle de silence** : l'appli n'émet aucun son entre « GO » et l'arrêt, sinon son propre haut-parleur pourrait déclencher la détection d'impact. Le son de « GO » doit être terminé avant que le micro ne commence à écouter.
@@ -249,15 +249,15 @@ Corpus à constituer dès P2/P3, sur au moins 3 téléphones :
 
 Le chemin critique est le test fermé : un compte développeur personnel créé après le 13/11/2023 doit faire tester l'appli par au moins 12 testeurs inscrits sans interruption pendant 14 jours avant de demander l'accès production. Recruter 15 à 20 testeurs dès P5 pour absorber les désistements.
 
-- [ ] Compte développeur Google Play (25 $ une fois) et vérification d'identité — à lancer en P0, la vérification peut prendre plusieurs jours
-- [ ] Nom d'appli et nom de package définitifs (ex. `fr.onclemarcel.fasterthanyou`) ; vérifier que « Faster Than You » n'est pas une marque déposée
+- [ ] Compte développeur Google Play personnel (25 $ une fois) et vérification d'identité — à lancer en P0, la vérification peut prendre plusieurs jours
+- [ ] Nom d'appli et nom de package définitifs : « Faster Than You » est déjà pris (jeu de course), un nouveau nom est à trouver, avec vérification des marques et du Play Store
 - [ ] `targetSdk = 36` (Android 16), exigé pour toute nouvelle appli depuis le 31/08/2026
 - [ ] Bundle `.aab` signé, Play App Signing activé, clé d'envoi sauvegardée hors du PC
 - [ ] Politique de confidentialité publiée à une URL publique (même sans collecte : expliquer l'usage local de la caméra et du micro)
 - [ ] Formulaire « Sécurité des données » : aucune donnée collectée ni partagée
 - [ ] Questionnaire de classification du contenu (IARC)
 - [ ] Public cible de Faster Than You : 13 ans et plus recommandé ; viser les enfants impose les règles « Familles », plus strictes sur caméra et micro. La variante proms n'est jamais envoyée sur la Play Console
-- [ ] Fiche : icône 512×512, bannière 1024×500, 4 à 8 captures d'écran, description courte (80 caractères) et longue, en français et anglais
+- [ ] Fiche : icône 512×512, bannière 1024×500, 4 à 8 captures d'écran, description courte (80 caractères) et longue, en français
 - [ ] Test interne (jusqu'à 100 testeurs, sans examen) pour les itérations rapides
 - [ ] Test fermé : 12 testeurs minimum pendant 14 jours consécutifs, avec retours collectés
 - [ ] Demande d'accès production, en décrivant les retours de test et les corrections faites
@@ -296,11 +296,11 @@ Le risque principal est la fiabilité de la détection d'impact dans un lieu bru
 | Ressemblance graphique avec une autre appli | Rejet ou retrait du Play Store | Identité propre (EX-15), aucun élément repris |
 | Variante proms envoyée par erreur sur le Play Store | Refus, voire suspension du compte développeur | Seule la tâche bundleGrandPublicRelease produit des AAB ; contrôle de l'identifiant d'appli avant chaque envoi ; le bock garde ses garde-fous (ne boit jamais, jamais ivre) |
 
-Questions à trancher en P0 :
+Décisions de P0 (03/12/2026) :
 
-- [ ] Le nom « Faster Than You » est-il libre (marques, autres applis du Play Store) ?
-- [ ] Langues de la v1 : français seul, ou français + anglais comme proposé ?
-- [ ] Précision visée : 50 ms suffit-il, ou faut-il viser 10 ms (niveau compétition) ?
-- [ ] Appli gratuite sans publicité, ou monétisation ? (une régie publicitaire impose Internet et change le formulaire de données)
-- [ ] Compte développeur personnel ou d'organisation (ce dernier dispense du test fermé mais demande un numéro D-U-N-S) ?
-- [ ] Faut-il conserver la photo de preuve dans l'historique, ou seulement l'afficher puis l'effacer ?
+- [x] **Nom** : « Faster Than You » est déjà pris (jeu de course). Nouveau nom à choisir pour l'édition grand public ; « Faster Than You » reste un nom de travail d'ici là.
+- [x] **Langue** : français seul en v1. Tous les textes restent dans `strings.xml` pour ajouter d'autres langues plus tard.
+- [x] **Précision** : 50 ms pour les premières versions (EX-05), 10 ms souhaité ensuite. À 30 i/s, une image dure 33 ms : viser 10 ms demandera une caméra plus rapide (120 i/s ou plus, selon les téléphones).
+- [x] **Monétisation** : aucune. Gratuite, sans publicité, sans permission INTERNET.
+- [x] **Compte développeur** : personnel. Le test fermé de 14 jours avec 12 testeurs est donc obligatoire.
+- [x] **Photos** : conservées sur demande. Après chaque essai, le joueur peut garder la photo (sa meilleure victoire ou la plus délirante) ; sinon elle est effacée en quittant l'écran résultat.

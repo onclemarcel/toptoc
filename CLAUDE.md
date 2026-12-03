@@ -16,8 +16,8 @@ Maquettes : canvas « Faster Than You & e-ChronoPlak's 1.96 — Maquettes » (li
 
 | | `grandPublic` | `proms` |
 | --- | --- | --- |
-| Nom affiché | Faster Than You | e-ChronoPlak's 1.96 (`\'` pour l'apostrophe dans strings.xml) |
-| applicationId | `fr.onclemarcel.fasterthanyou` (à confirmer) | `fr.proms196.echronoplaks196` |
+| Nom affiché | Faster Than You (nom de travail : déjà pris, à remplacer) | e-ChronoPlak's 1.96 (`\'` pour l'apostrophe dans strings.xml) |
+| applicationId | `fr.onclemarcel.fasterthanyou` (provisoire, suivra le nouveau nom) | `fr.proms196.echronoplaks196` |
 | Mascotte | réveil à bras | bock de bière |
 | Avatars | catalogue tous publics (dont « Ado ») | catalogue de la bande (dont « Étudiant ») |
 | Distribution | Play Store : `./gradlew bundleGrandPublicRelease` | hors Play : `./gradlew assemblePromsRelease` |
@@ -79,8 +79,10 @@ animations Rive, utiliser des images statiques, nommées à l'identique dans les
 
 ## Conventions
 
-- Identifiants de code en anglais ; textes d'interface dans `strings.xml` (français par défaut,
-  anglais en `values-en`).
+- Identifiants de code en anglais ; textes d'interface en français, tous dans `strings.xml`
+  (jamais en dur dans le code). Français seul en v1 : pas de `values-en` pour l'instant.
+- Photo de preuve : gardée seulement si le joueur le demande, sinon effacée en quittant le résultat.
+- Précision visée : 50 ms en v1 (EX-05), 10 ms plus tard.
 - Petits commits, un sujet par commit ; ne jamais committer `local.properties` ni de clé de signature.
 - Avant de déclarer une tâche finie : `./gradlew build` vert (compilation + tests + lint).
 
