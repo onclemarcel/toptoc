@@ -10,13 +10,28 @@ android {
     }
 
     defaultConfig {
-        applicationId = "fr.proms196.echronoplaks196"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // Deux éditions, même code : seules l'identité (app_name, mascotte, icône, avatars)
+    // et BuildConfig.ADULT_EDITION diffèrent. Voir CLAUDE.md.
+    flavorDimensions += "edition"
+    productFlavors {
+        create("grandPublic") {
+            dimension = "edition"
+            applicationId = "fr.onclemarcel.fasterthanyou" // à confirmer avant publication
+            buildConfigField("boolean", "ADULT_EDITION", "false")
+        }
+        create("proms") {
+            dimension = "edition"
+            applicationId = "fr.proms196.echronoplaks196"
+            buildConfigField("boolean", "ADULT_EDITION", "true")
+        }
     }
 
     buildTypes {
@@ -33,6 +48,20 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
+    }
+}
+
+// L'édition proms ne doit jamais produire d'AAB (distribution hors Play Store uniquement).
+// On fait échouer toute tâche qui fabriquerait ou signerait un bundle proms, avant écriture du fichier.
+val promsBundleTask = Regex("^bundleProms[A-Z][a-z]+$|^(package|sign)Proms[A-Z][a-z]+Bundle$")
+tasks.configureEach {
+    if (promsBundleTask.matches(name)) {
+        doFirst {
+            throw GradleException(
+                "Interdit : pas d'AAB pour l'édition proms. Utiliser ./gradlew assemblePromsRelease (APK)."
+            )
+        }
     }
 }
 

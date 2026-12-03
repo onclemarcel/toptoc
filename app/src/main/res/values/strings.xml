@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">e-ChronoPlak\'s 1.96</string>
+    <!-- Textes communs aux deux éditions. app_name est défini par édition :
+         app/src/grandPublic/res/values/strings.xml et app/src/proms/res/values/strings.xml -->
 </resources>
