@@ -100,6 +100,6 @@ sur `check`) et CI `.github/workflows/ci.yml` (`./gradlew build :app:lintPromsDe
 Toute tâche qui produirait un AAB `proms` échoue volontairement (voir `app/build.gradle.kts`).
 Les SVG des mascottes sont dans `art/mascot/` : Android ne les accepte pas dans `res/`, ils seront
 convertis en VectorDrawable (mêmes noms dans les deux flavors) en P1.
-Dépôt : https://github.com/onclemarcel/fasterthanyou (CI verte depuis le 03/12/2026).
+Dépôt : https://github.com/onclemarcel/toptoc (CI verte depuis le 03/12/2026).
 Reste pour sortir de P0 : trancher les questions ouvertes de `docs/plan-projet.md`.
 Ensuite : P1 (parcours complet jouable avec boutons manuels).
