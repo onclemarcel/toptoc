@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "eChronoPlaks196"
 include(":app")
+include(":game-core")
