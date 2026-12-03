@@ -1,0 +1,58 @@
+# Intégration continue : compile les deux éditions (grandPublic, proms) en debug et release,
+# lance les tests unitaires (app + game-core), la couverture 100 % de game-core et lint.
+# Critère de sortie de P0 : `./gradlew build` vert ici.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build, tests et lint (grandPublic + proms)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v5
+
+      # JDK 25 : version exigée par gradle/gradle-daemon-jvm.properties
+      - name: Installer le JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Configurer Gradle (cache)
+        uses: gradle/actions/setup-gradle@v5
+
+      # `lint` d'AGP n'analyse qu'une variante (grandPublicDebug) : on ajoute proms explicitement.
+      - name: ./gradlew build
+        run: ./gradlew build :app:lintPromsDebug --stacktrace
+
+      - name: Publier les APK debug des deux éditions
+        uses: actions/upload-artifact@v5
+        with:
+          name: apk-debug
+          path: app/build/outputs/apk/*/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publier les rapports en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: rapports
+          path: |
+            **/build/reports/
+            **/build/test-results/
+          retention-days: 7
