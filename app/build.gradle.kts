@@ -50,6 +50,10 @@ android {
         compose = true
         buildConfig = true
     }
+    // Tests d'interface Compose exécutés sur la JVM avec Robolectric (src/testDebug), donc à chaque build de la CI.
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
 }
 
 // L'édition proms ne doit jamais produire d'AAB (distribution hors Play Store uniquement).
@@ -75,7 +79,12 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
     testImplementation(libs.junit)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.androidx.junit)
+    testImplementation(libs.robolectric)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)

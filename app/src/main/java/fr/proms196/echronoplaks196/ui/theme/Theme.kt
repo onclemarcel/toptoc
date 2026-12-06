@@ -1,58 +1,30 @@
 package fr.proms196.echronoplaks196.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+// Thème clair uniquement, sans couleurs dynamiques (Android 12+) : l'identité de l'appli prime.
+// Le thème sombre proposé dans les réglages viendra plus tard.
+private val ChronoColorScheme = lightColorScheme(
+    primary = ChronoColors.Info,
+    onPrimary = ChronoColors.OnDark,
+    secondary = ChronoColors.Primary,
+    onSecondary = ChronoColors.Text,
+    background = ChronoColors.Background,
+    onBackground = ChronoColors.Text,
+    surface = ChronoColors.Background,
+    onSurface = ChronoColors.Text,
+    error = ChronoColors.Alert,
+    onError = ChronoColors.OnDark,
+    outline = ChronoColors.Outline,
 )
 
 @Composable
-fun EChronoPlaks196Theme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
+fun ChronoTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
+        colorScheme = ChronoColorScheme,
+        typography = ChronoTypography,
+        content = content,
     )
 }
