@@ -83,6 +83,12 @@ animations Rive, utiliser des images statiques, nommées à l'identique dans les
   (jamais en dur dans le code). Français seul en v1 : pas de `values-en` pour l'instant.
 - Photo de preuve : gardée seulement si le joueur le demande, sinon effacée en quittant le résultat.
 - Précision visée : 50 ms en v1 (EX-05), 10 ms plus tard.
+- Temps officiel arrondi au centième supérieur (règle de l'athlétisme) ; affichage en direct tronqué.
+  Les résultats manuels comptent pour le record (avec la mention « Chrono manuel »).
+- Parcours de jeu : l'écran découle de `GameState` (`ui/screens/GameApp.kt`), sans bibliothèque de navigation.
+  Sons et vibrations passent par `GameFeedback` ; retour haptique sans permission `VIBRATE`.
+- Tests d'interface Compose sur la JVM avec Robolectric, dans `app/src/testDebug` (tournent dans `./gradlew build`).
+- `compileSdk 36` bloque androidx.lifecycle à 2.10.x (2.11+ exige compileSdk 37).
 - Petits commits, un sujet par commit ; ne jamais committer `local.properties` ni de clé de signature.
 - Avant de déclarer une tâche finie : `./gradlew build` vert (compilation + tests + lint).
 
@@ -95,11 +101,16 @@ animations Rive, utiliser des images statiques, nommées à l'identique dans les
 
 ## Où on en est
 
-Phase P0 (cadrage) : flavors `grandPublic`/`proms`, module `game-core` (JUnit 5, Kover 100 % branché
-sur `check`) et CI `.github/workflows/ci.yml` (`./gradlew build :app:lintPromsDebug`) en place.
-Toute tâche qui produirait un AAB `proms` échoue volontairement (voir `app/build.gradle.kts`).
-Les SVG des mascottes sont dans `art/mascot/` : Android ne les accepte pas dans `res/`, ils seront
-convertis en VectorDrawable (mêmes noms dans les deux flavors) en P1.
-Dépôt : https://github.com/onclemarcel/toptoc (CI verte depuis le 03/12/2026).
-Reste pour sortir de P0 : trancher les questions ouvertes de `docs/plan-projet.md`.
-Ensuite : P1 (parcours complet jouable avec boutons manuels).
+P0 terminée : flavors `grandPublic`/`proms`, `game-core` (JUnit 5, Kover 100 % branché sur `check`),
+CI `.github/workflows/ci.yml` (`./gradlew build :app:lintPromsDebug`). Toute tâche qui produirait
+un AAB `proms` échoue volontairement (voir `app/build.gradle.kts`).
+Dépôt : https://github.com/onclemarcel/toptoc.
+
+P1 (parcours manuel) codée : machine à états complète dans `game-core`, 7 écrans Compose à styles
+provisoires (accueil, installation, compte à rebours, GO, chrono, résultat, faux départ), départ et
+arrêt manuels déclenchés au contact du doigt, tests d'interface EX-06, EX-09 et EX-11.
+Mascottes en VectorDrawable dans `app/src/<édition>/res/drawable` (sources SVG dans `art/mascot/`).
+Provisoire : pas de caméra (silhouette dessinée), bips `ToneGenerator`, record gardé en mémoire
+pour la session seulement (Room en P5), faux départ atteignable seulement en P3.
+Reste pour sortir de P1 : jouer une partie complète sur un vrai téléphone.
+Ensuite : P2 (détection d'impact) et P3 (détection de mouvement), parallélisables.
