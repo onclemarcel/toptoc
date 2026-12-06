@@ -31,4 +31,27 @@ class ElapsedTimeTest {
 
         assertEquals(1_499_999_000L, ElapsedTime.nanosBetween(start, stop))
     }
+
+    @Test
+    fun `official time is rounded up to the next hundredth`() {
+        assertEquals(0L, ElapsedTime.centisRoundedUp(0L))
+        assertEquals(1L, ElapsedTime.centisRoundedUp(1L))
+        assertEquals(1L, ElapsedTime.centisRoundedUp(10_000_000L))
+        assertEquals(2L, ElapsedTime.centisRoundedUp(10_000_001L))
+        assertEquals(841L, ElapsedTime.centisRoundedUp(8_410_000_000L))
+        assertEquals(842L, ElapsedTime.centisRoundedUp(8_410_000_001L))
+    }
+
+    @Test
+    fun `live time is truncated`() {
+        assertEquals(0L, ElapsedTime.centisTruncated(9_999_999L))
+        assertEquals(1L, ElapsedTime.centisTruncated(19_999_999L))
+        assertEquals(841L, ElapsedTime.centisTruncated(8_419_999_999L))
+    }
+
+    @Test
+    fun `negative durations are rejected`() {
+        assertThrows<IllegalArgumentException> { ElapsedTime.centisRoundedUp(-1L) }
+        assertThrows<IllegalArgumentException> { ElapsedTime.centisTruncated(-1L) }
+    }
 }
