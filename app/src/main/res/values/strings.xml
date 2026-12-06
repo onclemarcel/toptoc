@@ -1,4 +1,64 @@
 <resources>
-    <!-- Textes communs aux deux éditions. app_name est défini par édition :
-         app/src/grandPublic/res/values/strings.xml et app/src/proms/res/values/strings.xml -->
+    <!-- Textes communs aux deux éditions. Ce qui diffère (app_name, titre d'accueil) est défini par
+         édition : app/src/grandPublic/res/values/strings.xml et app/src/proms/res/values/strings.xml -->
+
+    <!-- Temps : secondes, centièmes -->
+    <string name="time_seconds">%1$d,%2$02d s</string>
+    <string name="time_a11y">%1$d virgule %2$02d secondes</string>
+
+    <string name="back">Retour</string>
+    <string name="home">Accueil</string>
+
+    <!-- Accueil -->
+    <string name="pane_home">Accueil</string>
+    <string name="home_bubble">On lance un défi ? Je m’impatiente…</string>
+    <string name="home_record">Ton record</string>
+    <string name="home_new_game">Nouvelle partie</string>
+
+    <!-- Installation -->
+    <string name="pane_setup">Installation</string>
+    <string name="setup_title">Installe ton téléphone</string>
+    <string name="setup_camera_chip">Caméra frontale : bientôt</string>
+    <string name="setup_camera_a11y">Aperçu de la caméra, pas encore disponible</string>
+    <string name="setup_hint">Pose le téléphone debout, à un bras de toi. Garde tes mains et l’objet dans le cadre vert.</string>
+    <string name="setup_start">Démarrer</string>
+
+    <!-- Compte à rebours -->
+    <string name="pane_countdown">Compte à rebours</string>
+    <string name="countdown_title">Ne bouge plus !</string>
+    <string name="countdown_subtitle">Mains posées, regard sur le téléphone</string>
+    <string name="countdown_cancel">Annuler (appui long)</string>
+    <string name="countdown_cancel_a11y">Annuler le compte à rebours</string>
+    <plurals name="countdown_seconds_a11y">
+        <item quantity="one">%d seconde</item>
+        <item quantity="many">%d secondes</item>
+        <item quantity="other">%d secondes</item>
+    </plurals>
+
+    <!-- GO -->
+    <string name="pane_go">Partez</string>
+    <string name="go_title">GO !</string>
+    <string name="go_title_a11y">Partez !</string>
+    <string name="go_hint_manual">Appuie sur « Départ » pour lancer le chrono</string>
+    <string name="go_manual_start">Départ</string>
+
+    <!-- Chrono en cours -->
+    <string name="pane_running">Chrono en cours</string>
+    <string name="running_hint">Touche l’écran pour arrêter</string>
+    <string name="running_stop_a11y">Arrêter le chrono</string>
+
+    <!-- Résultat -->
+    <string name="pane_result">Résultat</string>
+    <string name="result_photo_placeholder">Photo de preuve : bientôt</string>
+    <string name="result_new_record">Nouveau record !</string>
+    <string name="result_improvement">%1$s de mieux que ton record</string>
+    <string name="result_manual">Chrono manuel</string>
+    <string name="result_replay">Rejouer</string>
+
+    <!-- Faux départ -->
+    <string name="pane_false_start">Faux départ</string>
+    <string name="false_start_title">Faux départ !</string>
+    <string name="false_start_card">Carton jaune</string>
+    <string name="false_start_message">Tu as bougé avant le GO. On recommence ?</string>
+    <string name="false_start_retry">Recommencer</string>
 </resources>

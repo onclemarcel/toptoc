@@ -41,6 +41,7 @@ private val Shape = RoundedCornerShape(16.dp)
  * Gros bouton en relief : rebord inférieur de 4 dp plus foncé, le bouton s'enfonce à l'appui.
  * Hauteur minimale 60 dp (cible ≥ 48 dp).
  *
+ * @param onLongClickLabel action annoncée par TalkBack pour l'appui long (« Annuler le compte à rebours »).
  * @param triggerOnPress déclenche [onClick] dès que le doigt touche l'écran (et non au relâcher) :
  *   pour le départ manuel du chrono, afin que l'horodatage colle au geste.
  */
@@ -52,6 +53,7 @@ fun ChunkyButton(
     modifier: Modifier = Modifier,
     style: ChunkyStyle = ChunkyStyle.Primary,
     onLongClick: (() -> Unit)? = null,
+    onLongClickLabel: String? = null,
     triggerOnPress: Boolean = false,
 ) {
     val primary = style == ChunkyStyle.Primary
@@ -81,6 +83,7 @@ fun ChunkyButton(
             indication = null,
             role = Role.Button,
             onLongClick = onLongClick,
+            onLongClickLabel = onLongClickLabel,
             onClick = onClick,
         )
     }

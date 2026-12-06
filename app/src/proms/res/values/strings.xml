@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name" translatable="false">e-ChronoPlak\'s 1.96</string>
+    <!-- Titre de l'accueil : ligne 1 en gris foncé, ligne 2 en vert, badge facultatif (vide = pas de badge) -->
+    <string name="home_title_line1" translatable="false">e-Chrono</string>
+    <string name="home_title_line2" translatable="false">Plak\'s</string>
+    <string name="home_title_badge" translatable="false">1.96</string>
 </resources>
