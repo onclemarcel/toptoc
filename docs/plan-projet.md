@@ -71,7 +71,7 @@ Modules, chacun testable seul :
 - **ui** (Jetpack Compose) : écrans, animations, retours sonores et haptiques, accessibilité.
 - **storage** : historique local (Room) des temps, et des seules photos que le joueur a choisi de garder ; effaçable par l'utilisateur.
 
-Permissions : `CAMERA` et `RECORD_AUDIO` uniquement, demandées au premier lancement de partie avec une explication en clair. Écran maintenu allumé pendant la partie. Orientation portrait verrouillée.
+Permissions : `CAMERA` et `RECORD_AUDIO` uniquement, demandées au premier lancement de partie avec une explication en clair ; plus `VIBRATE`, permission normale accordée sans demande, pour les vibrations (décision du 07/12/2026). Écran maintenu allumé pendant la partie. Orientation portrait verrouillée.
 
 Un **mode banc d'essai** caché (7 appuis sur le numéro de version) affiche en direct le niveau sonore, le seuil, la zone d'intérêt et le score de mouvement, et enregistre les sessions pour enrichir les corpus de test.
 
@@ -145,7 +145,7 @@ Le faux départ ramène à l'installation ; entre GO et le résultat, seuls la c
 | Résultat | Photo de preuve en fond assombri, temps en surimpression, badge « Record ! » le cas échéant | Fanfare courte + vibration | Rejouer, Garder la photo, Partager, Accueil |
 | Faux départ | Icône carton jaune, « Faux départ ! Tu as bougé trop tôt » | Son « buzzer » + double vibration | Recommencer |
 
-**Règle de silence** : l'appli n'émet aucun son entre « GO » et l'arrêt, sinon son propre haut-parleur pourrait déclencher la détection d'impact. Le son de « GO » doit être terminé avant que le micro ne commence à écouter.
+**Règle de silence** : l'appli n'émet aucun son entre « GO » et l'arrêt, sinon son propre haut-parleur pourrait déclencher la détection d'impact. Le son et la vibration de « GO » doivent être terminés avant que le micro ne commence à écouter : un téléphone qui vibre sur une table fait du bruit.
 
 ### Identité ludique
 

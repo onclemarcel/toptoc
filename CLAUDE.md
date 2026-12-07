@@ -46,9 +46,11 @@ Maquettes : canvas « Faster Than You & e-ChronoPlak's 1.96 — Maquettes » (Fa
 
 1. Une seule horloge : tout horodatage vient de `SystemClock.elapsedRealtimeNanos()` (ou d'un
    horodatage capteur dans la même base). Jamais de minuteur d'interface pour mesurer le temps.
-2. Aucune permission `INTERNET`. Seules `CAMERA` et `RECORD_AUDIO`, expliquées avant la demande.
-3. Règle de silence : l'appli n'émet aucun son entre GO et l'arrêt du chrono. Le son de GO doit
-   être fini avant que l'écoute du micro commence.
+2. Aucune permission `INTERNET`. Permissions dangereuses : seules `CAMERA` et `RECORD_AUDIO`, expliquées
+   avant la demande. Seule permission normale autorisée : `VIBRATE` (aucune demande à l'utilisateur).
+3. Règle de silence : l'appli n'émet aucun son ni vibration entre GO et l'arrêt du chrono. Le son
+   et la vibration de GO (`AndroidGameFeedback.GO_DURATION_MS`) doivent être finis avant que l'écoute
+   du micro commence (un téléphone qui vibre sur une table fait du bruit).
 4. Départ et arrêt manuels toujours disponibles (résultat marqué « manuel »).
 5. Édition `proms` (thème soirée, adultes) : le bock ne boit jamais, ne se vide jamais et n'est
    jamais montré ivre ; aucun défi de consommation d'alcool (pas de « cul sec chronométré ») ;
@@ -86,7 +88,7 @@ animations Rive, utiliser des images statiques, nommées à l'identique dans les
 - Temps officiel arrondi au centième supérieur (règle de l'athlétisme) ; affichage en direct tronqué.
   Les résultats manuels comptent pour le record (avec la mention « Chrono manuel »).
 - Parcours de jeu : l'écran découle de `GameState` (`ui/screens/GameApp.kt`), sans bibliothèque de navigation.
-  Sons et vibrations passent par `GameFeedback` ; retour haptique sans permission `VIBRATE`.
+  Sons et vibrations passent par `GameFeedback` (vibreur Android, permission `VIBRATE`).
 - Tests d'interface Compose sur la JVM avec Robolectric, dans `app/src/testDebug` (tournent dans `./gradlew build`).
 - `compileSdk 36` bloque androidx.lifecycle à 2.10.x (2.11+ exige compileSdk 37).
 - Petits commits, un sujet par commit ; ne jamais committer `local.properties` ni de clé de signature.
